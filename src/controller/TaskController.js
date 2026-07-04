@@ -25,19 +25,39 @@ class TaskController {
 
   static update = async (req, res) => {
     const id = req.params.id;
+    const body = req.body;
     try {
       const getId = await Task.findById(id);
 
       if (!getId) {
         return res.status(404).send({message: "O id da tarefa não foi encontrado."});
       }
-      await Task.findByIdAndUpdate(id, req.body);
+
+      body.updated_at = Date.now();
+
+      await Task.findByIdAndUpdate(id, body, { new: true });
       return res.status(200).send({message: "Tarefa atualizada com sucesso."});
     } catch (error) {
-      console.error("Erro ao atualiza as tarefa: ", error.message);
+      console.error("Erro ao atualizar a tarefa: ", error.message);
       process.exit(1)
     }
-  }
+  };
+
+  static delete = async (req, res) => {
+    const id = req.params.id;
+    try {
+      const getId = await Task.findById(id);
+
+      if (!getId) {
+        return res.status(404).send({message: "O id da tarefa não foi encontrado."});
+      }
+      await Task.findByIdAndDelete(id);
+      return res.status(200).send({message: "Tarefa deletada com sucesso."});
+    } catch (error) {
+      console.error("Erro ao deletar a tarefa: ", error.message);
+      process.exit(1)
+    }
+  };
   
 }
 
