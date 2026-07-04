@@ -22,6 +22,22 @@ class TaskController {
       process.exit(1)
     }
   };
+
+  static update = async (req, res) => {
+    const id = req.params.id;
+    try {
+      const getId = await Task.findById(id);
+
+      if (!getId) {
+        return res.status(404).send({message: "O id da tarefa não foi encontrado."});
+      }
+      await Task.findByIdAndUpdate(id, req.body);
+      return res.status(200).send({message: "Tarefa atualizada com sucesso."});
+    } catch (error) {
+      console.error("Erro ao atualiza as tarefa: ", error.message);
+      process.exit(1)
+    }
+  }
   
 }
 
