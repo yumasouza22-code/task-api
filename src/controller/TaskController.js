@@ -34,6 +34,28 @@ class TaskController {
     }
   };
 
+  static completed_at = async (req, res) => {
+    const id = req.params.id;
+    try {
+      const getId = await Task.findById(id);
+
+      if (!getId) {
+        return res.status(404).send({message: "O id da tarefa não foi encontrado."});
+      }
+      
+      await Task.findByIdAndUpdate(
+        id, 
+        {completed_at: Date.now()}, 
+        { new: true }
+      );
+
+      return res.status(200).send({message: "Tarefa completada."});
+    } catch (error) {
+      console.error("Erro ao completar a tarefa: ", error.message);
+      process.exit(1)
+    }
+  };
+
   static update = async (req, res) => {
     const id = req.params.id;
     const body = req.body;
