@@ -4,5 +4,6 @@ import TaskController from "../controller/TaskController.js";
 const routes = express.Router();
 
 routes.post("/tasks", TaskController.register);
+routes.get("/tasks", TaskController.findAll);
 
 export default routes;
