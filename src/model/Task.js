@@ -2,14 +2,31 @@ import mongoose from "mongoose";
 const { Schema } = mongoose;
 
 const taskSchema = new Schema({
-  id: String,
-  title: String,
-  description: String,
-  completed_at: Date,
-  created_at: { type: Date, default: Date.now },
-  updated_at: Date
+  title: {
+    type: String,
+    require: true,
+    unique: true,
+    trim: true,
+    minlength: 3
+  },
+  description: {
+    type: String,
+    trim: true,
+  },
+  completed_at: {
+    type: Date,
+  },
+  created_at: { 
+    type: Date, 
+    default: () => Date.now(),
+    immutable: true,
+  },
+  updated_at: {
+    type: Date, 
+    default: () => Date.now(),
+  }
 });
 
-const tasks = mongoose.model("task", taskSchema);
+const Task = mongoose.model("Task", taskSchema);
 
-export default tasks;
+export default Task;
