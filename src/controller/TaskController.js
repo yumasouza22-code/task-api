@@ -18,7 +18,18 @@ class TaskController {
       const result = await Task.find({});
       return res.status(200).json(result);
     } catch (error) {
-      console.error("Erro ao listar as tarefa: ", error.message);
+      console.error("Erro ao listar a tarefa: ", error.message);
+      process.exit(1)
+    }
+  };
+
+  static findByTitle = async (req, res) => {
+    const queryTitle = req.params.title;
+    try {
+      const result = await Task.find({title: queryTitle});
+      return res.status(200).json(result);
+    } catch (error) {
+      console.error("Erro ao listar a tarefa por título: ", error.message);
       process.exit(1)
     }
   };

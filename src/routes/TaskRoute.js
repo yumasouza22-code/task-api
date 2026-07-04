@@ -5,6 +5,7 @@ const routes = express.Router();
 
 routes.post("/tasks", TaskController.register);
 routes.get("/tasks", TaskController.findAll);
+routes.get("/tasks/:title", TaskController.findByTitle);
 routes.put("/tasks/:id", TaskController.update);
 routes.delete("/tasks/:id", TaskController.delete);
 
