@@ -8,7 +8,12 @@ class TaskController {
       const result = await newTask.save();
       return res.status(201).json(result);
     } catch (error) {
-      console.error("Erro ao cadastrar a tarefa: ", error.message);
+      if (error.name === "ValidationError") {
+        return res.status(400).json({
+          message: error.errors.title.message,
+        });
+      }
+      return res.status(500).send({message: `Erro ao cadastrar a tarefa: ${error.message}`});
       process.exit(1)
     }
   };
@@ -18,7 +23,7 @@ class TaskController {
       const result = await Task.find({});
       return res.status(200).json(result);
     } catch (error) {
-      console.error("Erro ao listar a tarefa: ", error.message);
+      return res.status(500).send({message: `Erro ao listar a tarefa: ${error.message}`});
       process.exit(1)
     }
   };
@@ -29,7 +34,7 @@ class TaskController {
       const result = await Task.find({title: queryTitle});
       return res.status(200).json(result);
     } catch (error) {
-      console.error("Erro ao listar a tarefa por título: ", error.message);
+      return res.status(500).send({message: `Erro ao listar a tarefa por título: ${error.message}`});
       process.exit(1)
     }
   };
@@ -51,7 +56,7 @@ class TaskController {
 
       return res.status(200).send({message: "Tarefa completada."});
     } catch (error) {
-      console.error("Erro ao completar a tarefa: ", error.message);
+      return res.status(500).send({message: `Erro ao completar a tarefa: ${error.message}`});
       process.exit(1)
     }
   };
@@ -71,7 +76,12 @@ class TaskController {
       await Task.findByIdAndUpdate(id, body, { new: true });
       return res.status(200).send({message: "Tarefa atualizada com sucesso."});
     } catch (error) {
-      console.error("Erro ao atualizar a tarefa: ", error.message);
+       if (error.name === "ValidationError") {
+        return res.status(400).json({
+          message: error.errors.title.message,
+        });
+      }
+      return res.status(500).send({message: `Erro ao atualizar a tarefa: ${error.message}`});
       process.exit(1)
     }
   };
@@ -87,7 +97,7 @@ class TaskController {
       await Task.findByIdAndDelete(id);
       return res.status(200).send({message: "Tarefa deletada com sucesso."});
     } catch (error) {
-      console.error("Erro ao deletar a tarefa: ", error.message);
+      return res.status(500).send({message: `Erro ao deletar a tarefa: ${error.message}`});
       process.exit(1)
     }
   };
