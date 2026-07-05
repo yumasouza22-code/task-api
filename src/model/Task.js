@@ -4,10 +4,10 @@ const { Schema } = mongoose;
 const taskSchema = new Schema({
   title: {
     type: String,
-    require: true,
-    unique: true,
+    required: [true, "O título é de preenchimento obrigatório."],
+    unique: [true, "Já existe uma tarefa com esse título."],
     trim: true,
-    minlength: 3
+    minlength: [3, "O título precisa ter pelos menos três caracteres."]
   },
   description: {
     type: String,
