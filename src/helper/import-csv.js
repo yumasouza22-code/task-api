@@ -13,7 +13,6 @@ const parser = fs
   }));
 
 for await (const record of parser) {
-  console.log("record")
   await fetch("http://localhost:3000/tasks", {
     method: "POST",
     headers: {
